@@ -82,6 +82,13 @@ const commandLoaders: Record<string, CommandLoader> = {
   metaharness: () => import('./metaharness.js'),
   // Eject (ADR-150 Phase 2) — lift ruflo project into a renamed standalone harness
   eject: () => import('./eject.js'),
+  // Cognitum lifecycle funnel controls (ADR-301/305/309)
+  funnel: () => import('./funnel.js'),
+  // User-facing preferences wrapper (ADR-311 copy discipline — no "funnel" in
+  // the user surface). Forwards to the funnel primitives internally.
+  settings: () => import('./settings.js'),
+  // Meta LLM Proxy — sponsored downtime capacity (ADR-304/307/313)
+  proxy: () => import('./proxy.js'),
 };
 
 // Cache for loaded commands
